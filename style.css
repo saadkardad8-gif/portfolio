@@ -161,6 +161,7 @@ html:not(.js) .theme-btn{display:none}
 .js .title.in{clip-path:inset(0 -30% -10% 0);transform:none}
 .lead{font-size:clamp(23px,2.7vw,34px);line-height:1.45;font-weight:600;max-width:32ch}
 .text{margin-top:28px;font-size:18px;max-width:62ch;color:#2a4466}
+.profile .text a{display:block;width:fit-content;margin-top:10px;font-weight:600;color:var(--blue)}
 /* le texte s'encre au fil du défilement */
 .lead .w{opacity:.14;transition:opacity .25s}
 .lead .w.on{opacity:1}
