@@ -65,6 +65,8 @@
     "2024 à 2026": "2024 to 2026",
     "Technicien spécialisé en développement informatique": "Specialised technician in software development",
     "Institut Excel, Marrakech": "Excel Institute, Marrakech",
+    "En parallèle": "In parallel",
+    "Ingénierie, 3e année": "Engineering, 3rd year",
     "Juillet 2026": "July 2026",
     "Projet de fin d'études : location de voitures": "Final-year project: car rental",
     "Application web soutenue devant le jury": "Web application presented to a jury",
