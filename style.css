@@ -223,6 +223,8 @@ html:not(.js) .theme-btn{display:none}
 .project{padding:30px;background-color:#fff;position:relative}
 .project h3{font-size:30px;margin-top:6px}
 .project p{margin-top:10px;color:#2a4466}
+.project-wide{grid-column:1/-1}
+.project .btn{margin-top:18px}
 .project .meta{margin:0;font-size:14px;font-weight:600;color:var(--blue)}
 .project:hover{box-shadow:0 24px 44px rgba(10,37,71,.18)}
 .flow{margin-top:20px;counter-reset:f}
