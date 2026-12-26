@@ -355,6 +355,7 @@ html:not(.js) .shotbtn .over{position:static}
 .food-head{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .food-head p{max-width:60ch;color:#2a4466;font-size:18px}
 .food .tags{margin-top:16px}
+.food-head .btn{margin-top:22px}
 .fan{--g:1;position:relative;margin-top:48px;aspect-ratio:2.35/1}
 .fan .shotbtn{position:absolute;width:48%;top:0;left:26%;box-shadow:0 20px 40px rgba(10,37,71,.22)}
 .fan .left{transform:translate(calc(var(--g)*-54%),calc(var(--g)*20%)) rotate(calc(var(--g)*-5deg))}
