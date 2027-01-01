@@ -161,9 +161,25 @@ const DY=2.6;soft(room,7.6,.22,3,C.oak,.1,DY-.22,-3.85,.08);[[-3.4,-5],[-3.4,-2.
 soft(room,1.7,2.3,2.6,C.white,2.9,.06,-3.85,.06);[.2,.95,1.7].forEach(y=>{soft(room,1.5,.62,.08,C.white,2.9,y,-2.52,.05);soft(room,.5,.07,.1,C.red,2.9,y+.3,-2.46,.03)});
 // lampe
 {const g=new THREE.Group();g.position.set(-3.15,DY,-4.6);room.add(g);cyl(g,.38,.42,.1,C.red);const a=cyl(g,.05,.05,1.5,C.red,-.18,.05,0);a.rotation.z=.25;const b=cyl(g,.05,.05,1.2,C.red,.1,1.35,0);b.rotation.z=-.95;const s=cyl(g,.16,.42,.5,C.red,.72,1.95,.05);s.rotation.z=.35;const l=ball(g,.2,new THREE.MeshBasicMaterial({color:0xfff0b0}),.8,1.93,.05);l.castShadow=false;const p=new THREE.PointLight(0xffc870,.55,5);p.position.set(.85,1.5,.3);g.add(p)}
+// Moi, assis sur la chaise : casquette noire, lunettes de soleil, barbe, doudoune grise
+let me;
+const avatar=g=>{const A=new THREE.Group();g.add(A);me=A;const P='#cfd2d8',J='#55525c',J2='#45434c',SK='#dfa982',HR='#3a2a22',BK='#17181c';
+ [-.34,.34].forEach(x=>{soft(A,.56,.5,1.25,P,x,1.62,.25,.12);soft(A,.5,1.75,.52,P,x,.3,.92,.12);soft(A,.5,.3,.85,'#23252b',x,.02,1.12,.1)});
+ soft(A,1.32,1.55,.8,J,0,1.74,-.12,.22);for(let i=0;i<5;i++)box(A,1.34,.05,.82,J2,0,2.0+i*.26,-.12);box(A,.05,1.5,.03,'#2b2a30',0,1.78,.3);
+ soft(A,.95,.42,.55,'#2b2f3d',0,3.18,-.28,.16);
+ [-1,1].forEach(k=>{const a=soft(A,.42,1.35,.5,J,k*.88,1.62,.02,.16);a.rotation.x=-.3;a.rotation.z=k*.08;ball(A,.17,SK,k*.74,1.7,.68)});
+ const H=new THREE.Group();H.position.set(0,3.92,-.02);H.rotation.y=-.55;A.add(H);
+ cyl(H,.22,.24,.3,SK,0,-.7,0,14);
+ const hd=ball(H,.6,SK,0,0,0);hd.scale.set(1,1.05,.95);
+ const bd=ball(H,.62,HR,0,-.3,.06);bd.scale.set(.97,.52,.93);
+ box(H,.4,.07,.1,HR,0,-.16,.57);box(H,.2,.04,.04,'#8a4b3a',0,-.25,.58);ball(H,.09,'#d9977a',0,-.06,.6);
+ [-1,1].forEach(k=>{ball(H,.11,SK,k*.6,-.02,0);soft(H,.48,.32,.07,'#1d1f26',k*.24,-.02,.56,.08);box(H,.07,.05,.7,'#30333b',k*.56,.04,.24)});box(H,1,.05,.06,'#30333b',0,.04,.58);
+ const cap=put(H,new THREE.SphereGeometry(.66,28,14,0,Math.PI*2,0,Math.PI/2),BK,0,.3,0);cap.scale.set(1,.92,1.02);
+ cyl(H,.655,.655,.13,BK,0,.24,0,28);const br=soft(H,.95,.06,.5,BK,0,.3,.72,.08);br.rotation.x=-.08;
+ return A};
 // chaise
-{const g=new THREE.Group();g.position.set(.1,0,-.2);g.rotation.y=2.55;room.add(g);for(let i=0;i<5;i++){const t=i*Math.PI*.4,l=box(g,.95,.1,.16,C.black,Math.cos(t)*.48,.18,-Math.sin(t)*.48);l.rotation.y=t;ball(g,.12,C.black,Math.cos(t)*.92,.12,-Math.sin(t)*.92)}
- cyl(g,.09,.09,1.1,C.metal,0,.2,0);soft(g,1.75,.34,1.7,C.sun,0,1.28,0,.16);const b=soft(g,1.65,1.75,.28,C.sun,0,1.85,-.85,.3);b.rotation.x=-.1;box(g,.3,.7,.1,C.black,0,1.4,-.98)}
+{const g=new THREE.Group();g.position.set(.1,0,-.2);g.rotation.y=1.2;room.add(g);for(let i=0;i<5;i++){const t=i*Math.PI*.4,l=box(g,.95,.1,.16,C.black,Math.cos(t)*.48,.18,-Math.sin(t)*.48);l.rotation.y=t;ball(g,.12,C.black,Math.cos(t)*.92,.12,-Math.sin(t)*.92)}
+ cyl(g,.09,.09,1.1,C.metal,0,.2,0);soft(g,1.75,.34,1.7,C.sun,0,1.28,0,.16);const b=soft(g,1.65,1.75,.28,C.sun,0,1.85,-.85,.3);b.rotation.x=-.1;box(g,.3,.7,.1,C.black,0,1.4,-.98);avatar(g)}
 // plante
 {const g=new THREE.Group();g.position.set(5.9,0,-4.3);room.add(g);cyl(g,.72,.52,1.15,C.trim,0,.0,0);cyl(g,.64,.64,.06,C.brown,0,1.1,0);
  for(let i=0;i<11;i++){const s=new THREE.Shape();s.moveTo(0,0);s.quadraticCurveTo(.55,.9,0,2.1);s.quadraticCurveTo(-.55,.9,0,0);const k=new THREE.Group(),l=put(k,new THREE.ExtrudeGeometry(s,{depth:.03,bevelEnabled:false}),i%2?C.leaf:C.leaf2);l.rotation.x=.25+(i%3)*.25;l.position.y=.6+(i%3)*.15;cyl(k,.03,.03,1,C.leaf,0,0,0,6);k.position.y=1.1;k.rotation.y=i*2.4;k.scale.setScalar(.85+(i%4)*.12);g.add(k)}}
@@ -203,6 +219,7 @@ const start=()=>{
  const places=items.map(([id,label,parent,x,y,z,th,el,f])=>{const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);f(g);const p={id,label,g,y0:y,th,el,up:0};g.traverse(o=>o.userData.p=p);
   scene.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(g);p.c=b.getCenter(new THREE.Vector3());p.r=b.getSize(new THREE.Vector3()).length()/2;p.top=new THREE.Vector3(p.c.x,b.max.y+.15,p.c.z);
   const e=document.createElement('button');e.textContent=label;e.setAttribute('aria-pressed','false');e.onclick=()=>open(p);e.onpointerenter=()=>hover=p;e.onpointerleave=()=>hover=null;$('labels').append(e);p.b=e;return p});
+ const prof=places.find(p=>p.id=='profil');me.traverse(o=>{o.userData.p=prof});
  let hover=null,W=1,H=1,sr={},sel=null,seen=true,t0=0,typed=-1,ox=null,oy=null,dist=0,goalD=60;
  const home={t:.72,e:.5},goal=new THREE.Vector3(0,3.1,-.3),look=goal.clone(),v=new THREE.Vector3();let theta=home.t,elev=home.e,goalT=theta,goalE=elev;
  const measure=()=>{const a=hero.getBoundingClientRect(),b=$('stage').getBoundingClientRect();W=a.width;H=a.height;let top=b.top-a.top,h=b.height,l=b.left-a.left,w=b.width;if(sel&&W<900){top=0;h=H*.46}
