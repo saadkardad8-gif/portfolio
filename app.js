@@ -39,6 +39,7 @@
     "Projets": "Projects",
     "Compétences": "Skills",
     "Télécharger le CV": "Download CV",
+    "Mon CV en 3D": "My 3D CV",
     "Voir mes projets": "See my projects",
     "Me contacter": "Contact me",
     "Future Engineer et développeur web full stack à Marrakech": "Future Engineer and full stack web developer in Marrakech",
