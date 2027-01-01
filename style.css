@@ -156,6 +156,8 @@ html:not(.js) .theme-btn{display:none}
 .block{padding:clamp(72px,9vw,128px) 0}
 .split{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .split>.title{position:sticky;top:110px}
+.cv3d-frame{display:block;width:100%;height:clamp(520px,78vh,720px);border:2px solid var(--ink);border-radius:10px;background:#3730c9;margin-top:20px}
+.cv3d-actions{margin:20px 0 0}
 .title{font-size:clamp(38px,4vw,52px)}
 .js .title{clip-path:inset(0 100% -10% 0);transform:translateX(-24px);transition:clip-path .9s cubic-bezier(.7,0,.2,1),transform .9s cubic-bezier(.22,1,.36,1)}
 .js .title.in{clip-path:inset(0 -30% -10% 0);transform:none}
