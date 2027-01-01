@@ -42,9 +42,12 @@
     "Mon CV en 3D": "My 3D CV",
     "CV 3D": "3D CV",
     "CV en 3D": "3D CV",
-    "Faites glisser pour tourner la médina, puis touchez un bâtiment pour lire une partie de mon CV.": "Drag to rotate the medina, then tap a building to read a part of my CV.",
+    "Faites glisser pour tourner la scène, puis touchez un élément pour lire une partie de mon CV. Deux versions : la médina et mon bureau.": "Drag to rotate the scene, then tap an item to read a part of my CV. Two versions: the medina and my desk.",
     "CV interactif en 3D de Saad Kardad": "Saad Kardad's interactive 3D CV",
     "Ouvrir en plein écran": "Open full screen",
+    "Médina": "Medina",
+    "Bureau": "Desk",
+    "Choisir la version 3D": "Choose the 3D version",
     "Voir mes projets": "See my projects",
     "Me contacter": "Contact me",
     "Future Engineer et développeur web full stack à Marrakech": "Future Engineer and full stack web developer in Marrakech",
@@ -705,4 +708,19 @@
   let saved = new URLSearchParams(location.search).get("lang");
   try { saved = saved || localStorage.getItem("lang"); } catch {}
   if (saved === "en") setLang("en");
+})();
+
+/* CV 3D : choix entre la médina et le bureau */
+(() => {
+  const frame = document.querySelector(".cv3d-frame"), full = document.getElementById("cv3d-full");
+  const tabs = document.querySelectorAll("[data-cv3d]");
+  if (!frame || !full) return;
+  tabs.forEach(tab => tab.addEventListener("click", () => {
+    const page = tab.dataset.cv3d;
+    frame.src = page; full.href = page;
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute("aria-pressed", on);
+    });
+  }));
 })();
